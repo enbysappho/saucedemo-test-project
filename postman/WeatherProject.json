@@ -1,0 +1,269 @@
+{
+  "info": {
+    "_postman_id": "4000b0f2-5cec-43e3-a61b-ec50bb3f5d2a",
+    "name": "WeatherProject",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60476410",
+    "_collection_link": "https://go.postman.co/collection/60476410-4000b0f2-5cec-43e3-a61b-ec50bb3f5d2a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "getWeather",
+      "item": [
+        {
+          "name": "getWeather-Get",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains Seattle\", function () { pm.expect(pm.response.text()).to.include(\"西雅图\"); });\r\npm.test(\"Response contains 3094\", function () { pm.expect(pm.response.text()).to.include(\"3094\"); });\r\npm.test(\"Response contains the United States\", function () { pm.expect(pm.response.text()).to.include(\"美国\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getWeather?theCityCode={{Seattle_ID}}&theUserID={{User_ID}}",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getWeather"
+              ],
+              "query": [
+                {
+                  "key": "theCityCode",
+                  "value": "{{Seattle_ID}}"
+                },
+                {
+                  "key": "theUserID",
+                  "value": "{{User_ID}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getWeather-SOAP1.2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains Seattle\", function () { pm.expect(pm.response.text()).to.include(\"西雅图\"); });\r\npm.test(\"Response contains 3094\", function () { pm.expect(pm.response.text()).to.include(\"3094\"); });\r\npm.test(\"Response contains the United States\", function () { pm.expect(pm.response.text()).to.include(\"美国\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/soap+xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap12:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\">\r\n  <soap12:Body>\r\n    <getWeather xmlns=\"http://WebXml.com.cn/\">\r\n      <theCityCode>{{Seattle_ID}}</theCityCode>\r\n      <theUserID>{{User_ID}}</theUserID>\r\n    </getWeather>\r\n  </soap12:Body>\r\n</soap12:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getWeather-POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains Seattle\", function () { pm.expect(pm.response.text()).to.include(\"西雅图\"); });\r\npm.test(\"Response contains 3094\", function () { pm.expect(pm.response.text()).to.include(\"3094\"); });\r\npm.test(\"Response contains the United States\", function () { pm.expect(pm.response.text()).to.include(\"美国\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "theCityCode",
+                  "value": "{{Seattle_ID}}"
+                },
+                {
+                  "key": "theUserID",
+                  "value": "{{User_ID}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getWeather",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getWeather"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getWeather-Get-error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"No weather result is returned\", function () { pm.expect(pm.response.text()).to.not.include(\"天气实况\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getWeather?theCityCode=1&theUserID={{User_ID}}",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getWeather"
+              ],
+              "query": [
+                {
+                  "key": "theCityCode",
+                  "value": "1"
+                },
+                {
+                  "key": "theUserID",
+                  "value": "{{User_ID}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "getRegionCountry-Get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getRegionCountry",
+          "protocol": "http",
+          "host": [
+            "ws",
+            "webxml",
+            "com",
+            "cn"
+          ],
+          "path": [
+            "WebServices",
+            "WeatherWS.asmx",
+            "getRegionCountry"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getSupportCityDataset-Get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getSupportCityDataset?theRegionCode={{US_ID}}",
+          "protocol": "http",
+          "host": [
+            "ws",
+            "webxml",
+            "com",
+            "cn"
+          ],
+          "path": [
+            "WebServices",
+            "WeatherWS.asmx",
+            "getSupportCityDataset"
+          ],
+          "query": [
+            {
+              "key": "theRegionCode",
+              "value": "{{US_ID}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "US_ID",
+      "value": ""
+    },
+    {
+      "key": "Seattle_ID",
+      "value": ""
+    },
+    {
+      "key": "User_ID",
+      "value": ""
+    }
+  ]
+}

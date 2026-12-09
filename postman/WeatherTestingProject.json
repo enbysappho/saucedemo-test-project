@@ -1,0 +1,238 @@
+{
+  "info": {
+    "_postman_id": "3bcca4a9-cd3c-4a17-aaab-b87aa0863c89",
+    "name": "WeatherTestingProject",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60476410",
+    "_collection_link": "https://go.postman.co/collection/60476410-3bcca4a9-cd3c-4a17-aaab-b87aa0863c89?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "getRegionCountry",
+      "item": [
+        {
+          "name": "getRegionCountry-SOAP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains getRegionCountryResult\", function () { pm.expect(pm.response.text()).to.include(\"getRegionCountryResult\"); });\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"http://WebXml.com.cn/getRegionCountry\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <getRegionCountry xmlns=\"http://WebXml.com.cn/\" />\r\n  </soap:Body>\r\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "getRegionProvince",
+      "item": [
+        {
+          "name": "getRegionProvince-GET",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains ArrayOfString\", function () { pm.expect(pm.response.text()).to.include(\"ArrayOfString\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getRegionProvince",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getRegionProvince"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getRegionProvince-POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains ArrayOfString\", function () { pm.expect(pm.response.text()).to.include(\"ArrayOfString\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getRegionProvince",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getRegionProvince"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "getSupportCityString",
+      "item": [
+        {
+          "name": "getSupportCityString-GET",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains ArrayOfString\", function () { pm.expect(pm.response.text()).to.include(\"ArrayOfString\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getSupportCityString?theRegionCode=346",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getSupportCityString"
+              ],
+              "query": [
+                {
+                  "key": "theRegionCode",
+                  "value": "346"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getSupportCityString-POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });\r\npm.test(\"Response contains ArrayOfString\", function () { pm.expect(pm.response.text()).to.include(\"ArrayOfString\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "theRegionCode",
+                  "value": "346"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://ws.webxml.com.cn/WebServices/WeatherWS.asmx/getSupportCityString",
+              "protocol": "http",
+              "host": [
+                "ws",
+                "webxml",
+                "com",
+                "cn"
+              ],
+              "path": [
+                "WebServices",
+                "WeatherWS.asmx",
+                "getSupportCityString"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
